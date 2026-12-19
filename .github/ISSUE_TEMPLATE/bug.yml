@@ -1,0 +1,36 @@
+name: "报告使用问题"
+description: "描述一个可复现的错误"
+body:
+  - type: markdown
+    attributes:
+      value: "这里是公开反馈区。隐藏账号、用户名、私人路径和日程。请勿上传软件、数据库、私密图片或原始日志。真正的安全漏洞请按 SECURITY.md 私密反馈。出现具体威胁时请停止运行，保留隔离状态。"
+  - type: input
+    id: detail1
+    attributes:
+      label: "小棠版本和来源"
+    validations:
+      required: true
+  - type: input
+    id: detail2
+    attributes:
+      label: "Windows 版本和显示缩放"
+    validations:
+      required: true
+  - type: textarea
+    id: detail3
+    attributes:
+      label: "使用模拟数据的复现步骤"
+    validations:
+      required: true
+  - type: textarea
+    id: detail4
+    attributes:
+      label: "期望结果与实际结果"
+    validations:
+      required: true
+  - type: textarea
+    id: detail5
+    attributes:
+      label: "脱敏截图或补充说明"
+    validations:
+      required: false

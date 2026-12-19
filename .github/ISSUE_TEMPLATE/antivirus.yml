@@ -1,0 +1,60 @@
+name: "安全软件检测或疑似误报"
+description: "记录告警并协助核查，请勿上传文件"
+body:
+  - type: markdown
+    attributes:
+      value: "这里是公开反馈区。隐藏账号、用户名、私人路径和日程。请勿上传软件、数据库、私密图片或原始日志。真正的安全漏洞请按 SECURITY.md 私密反馈。出现具体威胁时请停止运行，保留隔离状态。"
+  - type: input
+    id: detail1
+    attributes:
+      label: "小棠版本号"
+    validations:
+      required: true
+  - type: input
+    id: detail2
+    attributes:
+      label: "Windows 版本"
+    validations:
+      required: true
+  - type: input
+    id: detail3
+    attributes:
+      label: "安全软件名称及版本"
+    validations:
+      required: true
+  - type: input
+    id: detail4
+    attributes:
+      label: "检测名称或提示原文"
+    validations:
+      required: true
+  - type: input
+    id: detail5
+    attributes:
+      label: "下载来源（去掉私人参数）"
+    validations:
+      required: true
+  - type: input
+    id: detail6
+    attributes:
+      label: "被检测文件名（仅文件名）"
+    validations:
+      required: true
+  - type: textarea
+    id: detail7
+    attributes:
+      label: "文件 SHA-256（无法获取请说明）"
+    validations:
+      required: true
+  - type: textarea
+    id: detail8
+    attributes:
+      label: "复现过程及处理结果"
+    validations:
+      required: true
+  - type: textarea
+    id: detail9
+    attributes:
+      label: "完全脱敏的提示截图（选填）"
+    validations:
+      required: false
