@@ -2,7 +2,14 @@
 
 ## 从一个空目录开始
 
-完整解压项目，或从项目页复制 Git 地址克隆。在可写的短路径下开发。使用 64 位 Windows 10 或 11、带 Tcl/Tk 和 py 启动器的标准 CPython 3.13 x64。参考构建使用 3.13.9。打开项目根目录的 PowerShell。
+完整解压源码包，或在有权访问[项目仓库](https://github.com/wqywqy688/xiaotang-workspace)时执行以下命令。私有阶段请使用已获授权的 GitHub 账号，勿在地址中添加令牌。
+
+```powershell
+git clone https://github.com/wqywqy688/xiaotang-workspace.git
+cd xiaotang-workspace
+```
+
+在可写的短路径下开发。使用 64 位 Windows 10 或 11、带 Tcl/Tk 和 py 启动器的标准 CPython 3.13 x64。参考构建使用 3.13.9。打开项目根目录的 PowerShell。
 
 ```powershell
 py -3.13 -m tkinter
@@ -26,7 +33,7 @@ requirements.txt 列出运行依赖，requirements-dev.txt 补充测试与打包
 | daily.py、notes.py、plan_chart.py、all_items.py | 周期、便签、规划和列表 |
 | agenda_snapshot.py、agenda_layout.py、agenda_render.py、agenda_export.py | 获取快照、分页、绘制、文件输出 |
 | pet.py、pet_ui.py、pet_catalog.py、pet_motion.py、pet_surface.py | 本机素材、窗口、交互、形变及透明绘制 |
-| product.py、introduction.py | 统一版本、GitHub 所有者、本地文档、欢迎偏好 |
+| product.py、introduction.py | 统一版本、GitHub 所有者、主页与下载地址、本地文档、欢迎偏好 |
 | assets、licenses、docs/screenshots | 运行美术、上游许可和模拟数据展示图 |
 
 ## 测试与构建

@@ -12,7 +12,7 @@ Windows 10 / 11 x64　·　简体中文　·　v1.0.0-beta.1
 
 免费使用 · 源码公开 · 非商业用途 · AI辅助开发
 
-[下载与安装](#下载与安装)　·　[界面图册](docs/screenshots/README.md)　·　[Windows 安全提示](WINDOWS_SECURITY.md)　·　[English](README_EN.md)
+[项目主页](https://github.com/wqywqy688/xiaotang-workspace)　·　[下载 Windows 版](https://github.com/wqywqy688/xiaotang-workspace/releases)　·　[安装指南](#下载与安装)　·　[问题反馈](https://github.com/wqywqy688/xiaotang-workspace/issues)　·　[English](README_EN.md)
 
 </div>
 
@@ -22,7 +22,7 @@ Windows 10 / 11 x64　·　简体中文　·　v1.0.0-beta.1
 
 ## 下载与安装
 
-1. 在维护者确认的项目主页打开 **Releases**，选择 [v1.0.0-beta.1 发行说明](RELEASE.md) 对应的预发布版本。请下载 `xiaotang-workspace-v1.0.0-beta.1-windows-x64.zip` 和同名校验文件。若还没有发布附件，可以从源码运行。GitHub 自动生成的 Source code 包没有 EXE。
+1. 从 [GitHub Releases](https://github.com/wqywqy688/xiaotang-workspace/releases) 查找 [v1.0.0-beta.1 发行说明](RELEASE.md) 对应的预发布版本。请选择 `xiaotang-workspace-v1.0.0-beta.1-windows-x64.zip` 和配套的 `.sha256` 文件。仓库为私有时，只有获授权的账号可以访问。尚无附件时可从本地源码构建。GitHub 自动生成的 Source code 包没有 EXE。
 2. 按 [Windows 安全提示](WINDOWS_SECURITY.md) 核对 SHA-256 并进行扫描。测试版未签名，Windows 可能提示发布者未知。若检测到明确威胁，请停止运行并保留记录。
 3. 全部解压到新文件夹，双击 **XiaotangWorkspace.exe**。保留同级文件和 `_internal`。无需安装 Python、管理员权限或账号。
 
@@ -66,7 +66,7 @@ Windows 10 / 11 x64　·　简体中文　·　v1.0.0-beta.1
 
 ## 从源码运行
 
-在 Windows x64 安装 Python 3.13，勾选 Tcl/Tk 和 Python Launcher。在项目根目录打开 PowerShell。
+在 Windows x64 安装 Python 3.13，勾选 Tcl/Tk 和 Python Launcher。使用已有源码，或从 [项目仓库](https://github.com/wqywqy688/xiaotang-workspace) 克隆后，在项目根目录打开 PowerShell。
 
 ```powershell
 py -3.13 -m venv .venv
@@ -80,7 +80,7 @@ py -3.13 -m venv .venv
 
 QY 发起并维护这个项目。人负责目标、取舍和验收，AI 工具帮助梳理场景、制作原型、写代码和组织测试。[协作记录](AI_WORKFLOW.md) · [贡献与致谢](CREDITS.md) · [下一步](ROADMAP.md)
 
-欢迎用 Issues 分享建议或可复现的问题。提交修改前请阅读 [贡献指南](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。安全漏洞请按 [安全政策](SECURITY.md) 私下报告。
+欢迎用 [Issues](https://github.com/wqywqy688/xiaotang-workspace/issues) 分享建议或可复现的问题。提交修改前请阅读 [贡献指南](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。安全漏洞请按 [安全政策](SECURITY.md) 私下报告。
 
 ## 使用许可
 

@@ -1,5 +1,4 @@
 """Desk companion controls. All durable changes go through Companion or Gallery."""
-from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog
 from PIL import Image, ImageDraw, ImageTk, ImageOps
@@ -191,10 +190,7 @@ class PaperWindow(tk.Toplevel):
         self.family=design.font_family(self)
         self.scale=max(.9,min(2.5,self.winfo_fpixels("1i")/96))
         self.resizable(False,False)
-        icon=Path(__file__).resolve().parent/"assets"/"app.ico"
-        if icon.exists():
-            try:self.iconbitmap(str(icon))
-            except tk.TclError:pass
+        art.install_window_icon(self)
 
     def font(self,n,bold=False):
         return self.family,-self.px(n),"bold" if bold else "normal"

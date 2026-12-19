@@ -44,6 +44,10 @@ def exercise(folder):
     with patch("introduction.os.startfile") as browser:
         first=launch()
         assert first and first.winfo_viewable() and not browser.called
+        first.support.invoke()
+        browser.assert_called_once_with(product.url("home"))
+        assert first.winfo_viewable() and not intro.marker(a).exists()
+        browser.reset_mock()
         first.close.invoke()
         pump()
         a.iconify()
@@ -81,12 +85,26 @@ def exercise(folder):
         try:
             for scale in (1.,1.25,1.5):
                 a.tk.call("tk","scaling",scale*96/72)
+                # A 16-pixel frame enlarged by Windows looks blurry on the taskbar.
+                with patch.object(a, "iconphoto", wraps=a.iconphoto) as install:
+                    app.desk.art.install_window_icon(a)
+                    photo = install.call_args.args[1]
+                    assert photo.width() == photo.height() == round(32 * scale)
                 a.geometry(f"{round(1136*scale)}x{round(710*scale)}+10+10")
                 a.desk.section="关于小棠"
                 a.show_view("preferences")
                 pump(.4)
                 assert any(label=="查看欢迎页面" for _,_,label in a.desk.regions)
                 assert not any(label=="桌宠设置" for _,_,label in a.desk.regions)
+                for key in ("home", "issues", "releases"):
+                    label=dict(intro.ACTIONS)[key]
+                    (box, click), = [(box, fn) for box,fn,text in a.desk.regions if text==label]
+                    x1,y1,x2,y2=box
+                    region=a.desk.hit((x1+x2)/2, (y1+y2)/2)
+                    assert a.desk.regions[region][2]==label
+                    click()
+                    browser.assert_called_once_with(product.url(key))
+                    browser.reset_mock()
                 panel=intro.visit(a,"welcome")
                 pump()
                 for tag in panel.paper.find_all():
@@ -108,14 +126,26 @@ def exercise(folder):
                 area=next(x for x in descendants(doc) if isinstance(x,tk.Text))
                 expected=(product.ROOT/product.DOCUMENTS[key]).read_text("utf-8-sig")
                 assert area.get("1.0","end-1c").startswith(expected)
+                assert not browser.called
+                doc.web.invoke()
+                browser.assert_called_once_with(product.url(key))
+                browser.reset_mock()
                 doc.destroy()
             assert intro.marker(a).exists() and not browser.called
             with patch("product.GITHUB_OWNER",""):
                 assert not intro.online(a,"home") and not browser.called
-            with patch("product.GITHUB_OWNER","example"):
-                assert intro.online(a,"issues")
-                browser.assert_called_once_with(product.url("issues"))
-                assert all(product.url(k).startswith(product.url("home")) for k in product.DOCUMENTS)
+            home=f"https://github.com/{product.GITHUB_OWNER}/{product.REPOSITORY}"
+            assert product.url("home")==home
+            assert product.url("issues")==home+"/issues"
+            assert product.url("releases")==home+"/releases"
+            assert product.url("clone")==home+".git"
+            for key, file in product.DOCUMENTS.items():
+                assert product.url(key)==home+"/blob/main/"+file
+            assert not intro.online(a,"clone") and not browser.called
+            with patch("prompts.showinfo") as info:
+                browser.side_effect=OSError
+                assert not intro.online(a,"home")
+                assert info.called and a.winfo_exists()
             with patch("product.GITHUB_OWNER","../other"):
                 assert product.url("home") is None
         finally:a._on_close()

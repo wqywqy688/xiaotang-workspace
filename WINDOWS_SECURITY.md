@@ -2,7 +2,7 @@
 
 ## 下载时先看哪三项
 
-1. 从维护者 QY 确认的 **xiaotang-workspace** 项目主页进入 Releases，查看发布者账号、版本标签和附件名。仓库名称可以被模仿。项目地址尚未确认时，请等待官方通知。
+1. 只从 QY 维护的 [xiaotang-workspace 项目主页](https://github.com/wqywqy688/xiaotang-workspace) 进入 [Releases](https://github.com/wqywqy688/xiaotang-workspace/releases)，核对地址栏中的域名、所有者、仓库名、版本标签和附件名。未发布附件时不要下载其他站点的同名文件。
 2. 完整解压后，右键 **XiaotangWorkspace.exe**，在“属性 → 详细信息”核对版本。也可以打开“设置 → 关于小棠”。文件属性中的公司名只是说明文字。
 3. 对照维护者发布的 SHA-256。先打开下载文件夹，在地址栏输入 `powershell`，按 Enter。下面的例子适用于本版，第二行需要先解压到同名目录。
 
@@ -24,7 +24,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\xiaotang-workspace-v1.0.0-beta.1-
 
 右键 ZIP 或解压后的文件夹，必要时选择“显示更多选项”，选择“使用 Microsoft Defender 扫描”。也可打开“Windows 安全中心 → 病毒和威胁防护 → 扫描选项 → 自定义扫描”。在“保护历史记录”中查看检测名称、文件、时间与处理结果。其他防病毒软件接管保护时，请使用实际在运行的产品。
 
-反馈时填写版本、下载来源、安全软件版本、检测名和文件哈希。截图遮住账户、完整路径、设备信息和日程内容。不要提交数据库、日志原件或私人图片。若发现可被利用的软件漏洞，请按 [安全政策](SECURITY.md) 私下反馈。
+请在 [Issues](https://github.com/wqywqy688/xiaotang-workspace/issues) 选择安全软件检测反馈，填写版本、下载来源、安全软件版本、检测名和文件哈希。截图遮住账户、完整路径、设备信息和日程内容。不要提交数据库、日志原件或私人图片。若发现可被利用的软件漏洞，请按 [安全政策](SECURITY.md) 私下反馈。
 
 维护者应先复核构建、依赖与文件哈希。确有误判疑问时，由文件权利人决定是否将**对应的公开文件**提交厂商复核。微软受理入口在[提交文件以供分析](https://www.microsoft.com/en-us/wdsi/filesubmission)。其他厂商请从产品内的官方支持入口查询。未经同意不要上传样本。
 

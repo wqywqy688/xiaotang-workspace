@@ -18,6 +18,27 @@ RADIUS=22
 GAP=18
 MOTION=150
 FONT="Microsoft YaHei UI"
+
+
+def install_window_icon(root):
+    """Use one native-resolution icon for a Windows taskbar or title bar."""
+    import tkinter as tk
+    from PIL import ImageTk
+
+    # Tk's Windows ICO loader can upscale the smallest frame even at 150% DPI.
+    # iconphoto copies the pixels, so no live photo or native handle is needed.
+    target = round(root.winfo_fpixels("1i") * 32 / 96)
+    try:
+        with Image.open(ROOT / "app.ico") as icon:
+            sizes = sorted(icon.ico.sizes())
+            size = next((s for s in sizes if s[0] >= target), sizes[-1])
+            image = icon.ico.getimage(size)
+            root.iconphoto(False, ImageTk.PhotoImage(image, master=root))
+    except (OSError, ValueError, tk.TclError):
+        # Missing artwork must not prevent the desk from opening.
+        return
+
+
 @lru_cache(maxsize=10)
 def source(name):
     with Image.open(ROOT/name) as im:return im.copy()

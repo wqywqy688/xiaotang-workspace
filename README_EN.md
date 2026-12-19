@@ -10,6 +10,8 @@ Free for Non-Commercial Use · Source Available · AI-Assisted Development
 
 Windows 10/11 x64 · Simplified Chinese interface · [中文](README.md)
 
+[GitHub](https://github.com/wqywqy688/xiaotang-workspace) · [Windows downloads](https://github.com/wqywqy688/xiaotang-workspace/releases) · [Issues](https://github.com/wqywqy688/xiaotang-workspace/issues)
+
 </div>
 
 ![Today with synthetic data](docs/screenshots/today.png)
@@ -18,7 +20,7 @@ Plan the week on a calendar, sort priorities in four quadrants, jot down notes a
 
 ## Try the beta
 
-Go to **Releases** on the verified project page and look for v1.0.0-beta.1. If no release is available yet, build locally. Choose the Windows x64 ZIP, verify its SHA-256 against the maintainer’s checksum file and scan it. This build is unsigned. Stop if your security software reports a threat. Keep the extracted folder intact and launch XiaotangWorkspace.exe. See [security guidance in Chinese](WINDOWS_SECURITY.md).
+Look for v1.0.0-beta.1 under [Releases](https://github.com/wqywqy688/xiaotang-workspace/releases). While the repository is private, only authorized accounts can access these pages. If no release is available yet, build locally. Choose the Windows x64 ZIP, verify its SHA-256 against the maintainer’s checksum file and scan it. This build is unsigned. Stop if your security software reports a threat. Keep the extracted folder intact and launch XiaotangWorkspace.exe. See [security guidance in Chinese](WINDOWS_SECURITY.md).
 
 Use Ctrl + N to add an entry and Ctrl + F to search. The Today panel can export a date range as [PNG or an image-based PDF](docs/screenshots/agenda.png). The optional companion starts disabled. In Settings → General → Companion, select your own transparent PNG for the subject and another for the hand. Click or hold in normal mode, or hover for rapid pats. No built-in character images are distributed.
 
@@ -39,4 +41,4 @@ py -3.13 -m venv .venv
 
 [Gallery](docs/screenshots/README.md) · [Development](DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [AI workflow](AI_WORKFLOW.md) · [Credits](CREDITS.md)
 
-QY leads the project and makes release decisions. Report security issues privately under [SECURITY.md](SECURITY.md). Project rights are offered under [PolyForm Noncommercial 1.0.0](LICENSE). Keep the [required notices](NOTICE) when redistributing. Commercial uses outside the license require separate permission. This is a source-available license with use restrictions. [Third-party terms](THIRD_PARTY_NOTICES.md) remain in effect.
+QY leads the project and makes release decisions. Share bugs and suggestions in [Issues](https://github.com/wqywqy688/xiaotang-workspace/issues). Report security issues privately under [SECURITY.md](SECURITY.md). Project rights are offered under [PolyForm Noncommercial 1.0.0](LICENSE). Keep the [required notices](NOTICE) when redistributing. Commercial uses outside the license require separate permission. This is a source-available license with use restrictions. [Third-party terms](THIRD_PARTY_NOTICES.md) remain in effect.

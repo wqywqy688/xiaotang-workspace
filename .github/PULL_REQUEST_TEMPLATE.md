@@ -1,6 +1,6 @@
 ## 要解决的问题
 
-关联 Issue、复现步骤，以及用户能观察到的变化。
+关联 [Issue](https://github.com/wqywqy688/xiaotang-workspace/issues)、复现步骤，以及用户能观察到的变化。
 
 ## 验证与回退
 

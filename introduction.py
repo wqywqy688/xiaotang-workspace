@@ -8,7 +8,7 @@ from tkinter import ttk
 from PIL import ImageTk, Image
 import product
 import desk_art as art
-from pet_ui import PaperWindow, Tile, PAPER, GREEN, MUTED, INK, LINE, frame_image
+from pet_ui import PaperWindow, Tile, PAPER, GREEN, MUTED, INK, LINE
 from pet_surface import workarea
 
 PEOPLE = (
@@ -17,12 +17,15 @@ PEOPLE = (
     ("OpenAI Codex", "AI软件开发助手", "软件架构、代码实现、功能开发、问题修复、测试及性能优化。"),
     ("DeepSeek Harness", "AI早期原型开发助手", "早期原型构建、初期功能开发及技术探索。"),
 )
-ACTIONS = (("home","前往GitHub"),("issues","提交问题与建议"),("changes","查看更新日志"),
-           ("license","软件许可协议"),("third","第三方资源声明"),("welcome","查看欢迎页面"))
+ACTIONS = (("home", "前往GitHub"), ("releases", "下载新版本"), ("issues", "提交问题与建议"),
+           ("changes", "查看更新日志"), ("license", "软件许可协议"),
+           ("third", "第三方资源声明"), ("welcome", "查看欢迎页面"))
 
 
 def online(parent, key):
     # Browser navigation is only requested by a deliberate click. No network probe.
+    if key not in dict(ACTIONS) or key == "welcome":
+        return False
     target = product.url(key)
     if not target:
         return False
@@ -44,7 +47,11 @@ def visit(app, key):
     window = PaperWindow(app, title)
     u = window.px
     window.place_over(app, 680, 505)
-    window.label(window,title,19,GREEN,True).pack(anchor="w",padx=u(24),pady=u(14))
+    heading = tk.Frame(window, bg=PAPER)
+    heading.pack(fill="x", padx=u(22), pady=u(12))
+    window.label(heading,title,19,GREEN,True).pack(side="left")
+    window.web = Tile(heading, "在 GitHub 查看", lambda: online(window, key), 140, 34)
+    window.web.pack(side="right")
     box = tk.Frame(window,bg=PAPER)
     box.pack(fill="both",expand=True,padx=u(21),pady=(0,u(19)))
     scroll = ttk.Scrollbar(box)
@@ -95,16 +102,12 @@ def about(p):
         d.text(left*s,(y+31)*s,contribution,17,INK)
     d.text((x+8)*s,754*s,"小棠工作台由QY主导，借助多种人工智能工具协作开发完成，同时也是一次关于人类创造力与人工智能协作的实践。",18,MUTED)
     for i,(key,label) in enumerate(ACTIONS):
-        width=(w-50)/6
-        left=x+i*(width+10)
-        if key in ("home","issues") and not product.url(key):
-            p.rect(left,795,width,58,"#eae5d9",14)
-            p.text(left+width/2,812,label,18,MUTED,anchor="center")
-            p.text(left+width/2,837,"地址待确认",16,MUTED,anchor="center")
-        else:
-            p.rect(left,795,width,58,CREAM,14,GREEN)
-            d.text((left+width/2)*s,824*s,label,19,GREEN,"bold","center")
-            p.hit(left,795,width,58,lambda k=key:visit(a,k),label)
+        width = (w-10*(len(ACTIONS)-1))/len(ACTIONS)
+        left = x+i*(width+10)
+        primary = key=="home"
+        p.rect(left,795,width,58,GREEN if primary else CREAM,14,GREEN)
+        d.text((left+width/2)*s,824*s,label,18,CREAM if primary else GREEN,"bold","center")
+        p.hit(left,795,width,58,lambda k=key:visit(a,k),label)
     p.text(x+8,901,"感谢你选择小棠，愿你的每一天都有所期待。",21,GREEN,True)
     p.text(x+w-8,901,"Copyright © 2026 QY",19,MUTED,anchor="e")
 
@@ -175,15 +178,7 @@ class Welcome(PaperWindow):
             button.set(active=primary)
             paper.create_window(u(x),u(y),window=button)
             return button
-        if product.url("home"):
-            self.support=action(253,441,222,"前往GitHub支持小棠",lambda:online(self,"home"),True)
-        else:
-            self.support=None
-            disabled=frame_image(u(222),u(39),u(10),"#e6ebda","#beccae",u(1))
-            self.photos.append(ImageTk.PhotoImage(disabled,master=self))
-            paper.create_image(u(253),u(433),image=self.photos[-1])
-            line(432,"前往GitHub支持小棠",14,GREEN,True)
-            line(464,"项目地址待确认",12,MUTED)
+        self.support=action(253,441,222,"前往GitHub支持小棠",lambda:online(self,"home"),True)
         self.note=line(490,"更多项目信息，可在「设置 → 关于小棠」中查看。",13,MUTED)
         self.off=action(174,538,142,"不再弹出",self.dismiss)
         self.close=action(332,538,142,"关闭",self.destroy,True)

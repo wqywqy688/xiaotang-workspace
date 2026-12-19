@@ -3,7 +3,7 @@ description: "分享一件希望更顺手的事"
 body:
   - type: markdown
     attributes:
-      value: "这里是公开反馈区。隐藏账号、用户名、私人路径和日程。请勿上传软件、数据库、私密图片或原始日志。真正的安全漏洞请按 SECURITY.md 私密反馈。出现具体威胁时请停止运行，保留隔离状态。"
+      value: "这里是公开反馈区。隐藏账号、用户名、私人路径和日程。请勿上传软件、数据库、私密图片或原始日志。真正的安全漏洞请按[安全政策](https://github.com/wqywqy688/xiaotang-workspace/blob/main/SECURITY.md)私密反馈。出现具体威胁时请停止运行，保留隔离状态。"
   - type: input
     id: detail1
     attributes:

@@ -46,13 +46,6 @@ def enable_dpi_awareness() -> None:
             pass
 
 
-def resource_path(relative: str) -> Path:
-    base = getattr(sys, "_MEIPASS", None)
-    if base:
-        return Path(base) / relative
-    return Path(__file__).resolve().parent / relative
-
-
 def date_part(value: str | None) -> str:
     return (value or "")[:10]
 
@@ -796,12 +789,7 @@ class DirectorDeskApp(flow.Navigation,tk.Tk):
         self.bind("<Control-n>", lambda _event: self.new_task())
         self.bind("<F5>", lambda _event: self.refresh_current())
 
-        icon = resource_path("assets/app.ico")
-        if icon.exists():
-            try:
-                self.iconbitmap(str(icon))
-            except tk.TclError:
-                pass
+        desk.art.install_window_icon(self)
 
         self.current_view = "today"
         self.page_title_text = "今日"
